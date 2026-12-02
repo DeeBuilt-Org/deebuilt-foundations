@@ -208,6 +208,12 @@ export const BOOKING_URL = "https://opsette.io/booking/deebuilt/discovery-call-r
 export const BOOKING_EMBED_URL = "https://opsette.io/embed/booking/deebuilt/discovery-call-r2efk6qd";
 /** The quiz only, not the whole Decision Lab site. */
 export const PLATFORM_PICKER_URL = "https://tools.deebuilt.co/decision-lab/platform-picker";
+/**
+ * Her Luma calendar's upcoming events, as Luma's own embed. `lt=light` is the
+ * light theme; detail view (cover images) is Luma's default, so no flag.
+ */
+export const LUMA_EVENTS_EMBED_URL =
+  "https://luma.com/embed/calendar/cal-WFKKAtPQWeciCzk/events?lt=light";
 export const YOUTUBE_URL = "https://www.youtube.com/@DeeBuiltSystems";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/ruthnie-benoit-7a567265/";
 
@@ -255,7 +261,7 @@ export const SMARTSUITE_CERT_URL = "https://mycourse.app/sGMqW8q2ezZPRUQxM";
  * unattributed.
  *
  * Slugs are unchanged. business-systems-review is a DIFFERENT Opsette form
- * and is not the one behind "Take the full assessment" on this site.
+ * and is not the one behind "Take the free assessment" on this site.
  */
 export const ASSESSMENT_URL =
   "https://opsette.io/f/deebuilt/see-how-your-operations-stack-up?s=anOQuuXEW_tM";

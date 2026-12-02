@@ -223,7 +223,7 @@ export const resources: Resource[] = [
     // Title and description are her copy from the home page assessment band.
     title: "See how your operations stack up.",
     description: "About two minutes to get your score.",
-    cta: "Take the full assessment",
+    cta: "Take the free assessment",
     href: ASSESSMENT_URL,
     popup: "assessment",
     featured: true,

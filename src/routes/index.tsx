@@ -3,9 +3,7 @@ import { usePopup } from "@/components/EmbedPopup";
 import { FadeUp } from "@/components/FadeUp";
 import { Hero } from "@/components/Hero";
 import { OpsetteFormEmbed } from "@/components/OpsetteFormEmbed";
-import { ToolCard } from "@/components/resources/ToolCard";
 import { ServiceList } from "@/components/ServiceList";
-import type { ToolResource } from "@/content/resources";
 import {
   AIRTABLE_AGENTIC_CERT_URL,
   AIRTABLE_CERT_URL,
@@ -14,35 +12,14 @@ import {
   CONTACT_EMBED_SOURCE,
   CONTACT_FORM_SLUG,
   HUBSPOT_CERT_URL,
-  PLATFORM_PICKER_URL,
+  LUMA_EVENTS_EMBED_URL,
   services,
 } from "@/content/projects";
-import { demoPages, sprintDemo } from "@/content/sprintDemo";
 import { businessSchema, personSchema, schemaScript } from "@/lib/schema";
 import { canonicalLink, pageUrl } from "@/lib/site";
 
 const DESCRIPTION =
   "Operations and systems design for businesses launching, scaling, or reorganizing.";
-
-/**
- * The quiz only, not the whole Decision Lab site. The description is adapted
- * from the Resources page entry, which describes the wider site.
- */
-const PLATFORM_PICKER: ToolResource = {
-  kind: "tool",
-  stage: "scaling",
-  title: "Platform Picker",
-  description: "See which platform fits your team now and what you'll need next.",
-  cta: "Find your platform",
-  href: PLATFORM_PICKER_URL,
-  featured: true,
-  image: {
-    src: "/resources/decision-lab-platform-picker.png",
-    alt: "Platform Picker card asking how comfortable your team is with new software, with seven platform logos and a ranking preview",
-    width: 498,
-    height: 324,
-  },
-};
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -71,6 +48,97 @@ function Home() {
   return (
     <>
       <Hero onBook={openPopup("booking")} onAssessment={openPopup("assessment")} />
+
+      {/* Certifications from /about, one logo per platform. Moved up under the
+          hero 2026-12-01 (hers) as a quiet trust strip on the plain
+          background, so it breaks up the big statements instead of adding
+          another band of color near the bottom. One row with no tier labels:
+          she wants every certification weighted the same here, even though
+          /about keeps the two tiers. Near the top of the page, so the logos
+          load right away (no lazy). */}
+      <section className="border-b border-hairline">
+        <div className="mx-auto max-w-[88rem] px-5 py-8 md:px-10">
+          <FadeUp>
+            {/* Airtable, SmartSuite and Softr first, HubSpot and monday last
+                (hers, 2026-12-01): Airtable is her strongest platform. */}
+            <ul className="flex flex-wrap items-center gap-x-12 gap-y-6">
+              <li>
+                <img
+                  src="/airtable-academy-logo.png"
+                  alt="Airtable Academy"
+                  width={1523}
+                  height={163}
+                  className="h-5 w-auto"
+                />
+                <div className="mt-2 flex flex-col text-sm">
+                  <a
+                    href={AIRTABLE_AGENTIC_CERT_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="transition-colors hover:text-accent"
+                  >
+                    Agentic Systems Design
+                  </a>
+                  <a
+                    href={AIRTABLE_CERT_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="transition-colors hover:text-accent"
+                  >
+                    Builder Certification
+                  </a>
+                </div>
+              </li>
+              <li>
+                <img
+                  src="/smartsuite-logo.svg"
+                  alt="SmartSuite"
+                  width={158}
+                  height={25}
+                  className="h-5 w-auto"
+                />
+                <p className="mt-2 text-sm">Pro Certification</p>
+              </li>
+              <li>
+                <img
+                  src="/softr-logo.svg"
+                  alt="Softr"
+                  width={845}
+                  height={256}
+                  className="h-5 w-auto"
+                />
+                <p className="mt-2 text-sm">Professional Certification</p>
+              </li>
+              <li>
+                <a
+                  href={HUBSPOT_CERT_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  title="HubSpot Revenue Operations Certified"
+                  className="transition-opacity hover:opacity-70"
+                >
+                  <img
+                    src="/hubspot-revops-badge.png"
+                    alt="HubSpot Revenue Operations Certified"
+                    width={666}
+                    height={355}
+                    className="h-16 w-auto"
+                  />
+                </a>
+              </li>
+              <li>
+                <img
+                  src="/monday-core-badge.png"
+                  alt="monday.com certified, Work Management Core, monday academy"
+                  width={507}
+                  height={507}
+                  className="h-16 w-auto"
+                />
+              </li>
+            </ul>
+          </FadeUp>
+        </div>
+      </section>
 
       {/* The hook. One sentence, standing alone — no paragraph under it (removed
           2026-08-14; it explained how an engagement opens, which is about her at
@@ -139,7 +207,7 @@ function Home() {
               onClick={openPopup("assessment")}
               className="btn-primary"
             >
-              Take the full assessment
+              Take the free assessment
             </a>
             {/* Hers, 2026-08-19. Was "About two minutes. You get your score
                 before we ask for anything." — naming the ask is what made it
@@ -150,119 +218,34 @@ function Home() {
         </div>
       </section>
 
+      {/* Upcoming Luma events (hers, 2026-12-01). Replaced the Platform Picker
+          card, which still lives on Resources and Services, and the Sprint
+          demo link, which she dropped from the homepage. Luma's iframe has a
+          fixed height and won't fit its content; she's fine with the empty
+          space when only one event is listed. */}
+      {/* Zigzag (hers, 2026-12-01): the band above puts its heading left and
+          button right, so this one puts the calendar left and the heading
+          right. On a phone the heading comes first, then the calendar. */}
       <section>
-        <div className="mx-auto max-w-[88rem] px-5 py-10 md:px-10 md:py-12">
-          <FadeUp>
-            <ToolCard
-              tool={PLATFORM_PICKER}
-              tone="featuredLight"
-              split
-              onClick={openPopup("picker")}
+        <div className="mx-auto grid max-w-[88rem] gap-6 px-5 py-10 md:px-10 md:py-12 lg:grid-cols-12 lg:items-center lg:gap-10">
+          <FadeUp className="lg:order-2 lg:col-span-5">
+            <p className="font-serif text-3xl leading-tight text-foreground md:text-4xl">
+              Free live sessions
+            </p>
+            {/* The series name, Founder Solutions, is on each event's cover
+                image, so the copy doesn't repeat it. */}
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-foreground/75 md:text-lg">
+              Learn to choose the right software for your business, set it up yourself, and know
+              when to hire a developer.
+            </p>
+          </FadeUp>
+          <FadeUp delay={100} className="lg:order-1 lg:col-span-7">
+            <iframe
+              src={LUMA_EVENTS_EMBED_URL}
+              title="Upcoming Founder Solutions sessions"
+              loading="lazy"
+              className="h-[20rem] w-full rounded-md border border-hairline md:h-[17rem]"
             />
-          </FadeUp>
-          {/* Opens the Airtable demo of a Sprint build (hers, 2026-11-04). */}
-          <FadeUp delay={80} className="mt-5">
-            <a
-              href={demoPages[0].shareUrl}
-              target="_blank"
-              rel="noreferrer"
-              onClick={openPopup("demo")}
-              className="text-base font-medium text-accent underline underline-offset-4"
-            >
-              {sprintDemo.link}
-            </a>
-          </FadeUp>
-        </div>
-      </section>
-
-      {/* Certifications from /about, keeping her two tiers and one logo per
-          platform. */}
-      <section className="bg-surface-raised">
-        <div className="mx-auto grid max-w-[88rem] gap-10 px-5 py-12 md:px-10 md:py-14 lg:grid-cols-12 lg:gap-6">
-          <FadeUp className="lg:col-span-4">
-            <p className="text-sm font-semibold text-foreground">Specializations</p>
-            <div className="mt-4 flex flex-wrap items-center gap-6">
-              <a
-                href={HUBSPOT_CERT_URL}
-                target="_blank"
-                rel="noreferrer"
-                title="HubSpot Revenue Operations Certified"
-                className="transition-opacity hover:opacity-70"
-              >
-                <img
-                  src="/hubspot-revops-badge.png"
-                  alt="HubSpot Revenue Operations Certified"
-                  width={666}
-                  height={355}
-                  loading="lazy"
-                  className="h-20 w-auto"
-                />
-              </a>
-              <img
-                src="/monday-core-badge.png"
-                alt="monday.com certified, Work Management Core, monday academy"
-                width={507}
-                height={507}
-                loading="lazy"
-                className="h-20 w-auto"
-              />
-            </div>
-          </FadeUp>
-
-          <FadeUp delay={100} className="lg:col-span-8">
-            <p className="text-sm font-semibold text-foreground">Also certified</p>
-            <ul className="mt-4 flex flex-wrap gap-x-12 gap-y-6">
-              <li>
-                <img
-                  src="/airtable-academy-logo.png"
-                  alt="Airtable Academy"
-                  width={1523}
-                  height={163}
-                  loading="lazy"
-                  className="h-5 w-auto"
-                />
-                <div className="mt-2 flex flex-col text-sm">
-                  <a
-                    href={AIRTABLE_AGENTIC_CERT_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="transition-colors hover:text-accent"
-                  >
-                    Agentic Systems Design
-                  </a>
-                  <a
-                    href={AIRTABLE_CERT_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="transition-colors hover:text-accent"
-                  >
-                    Builder Certification
-                  </a>
-                </div>
-              </li>
-              <li>
-                <img
-                  src="/smartsuite-logo.svg"
-                  alt="SmartSuite"
-                  width={158}
-                  height={25}
-                  loading="lazy"
-                  className="h-5 w-auto"
-                />
-                <p className="mt-2 text-sm">Pro Certification</p>
-              </li>
-              <li>
-                <img
-                  src="/softr-logo.svg"
-                  alt="Softr"
-                  width={845}
-                  height={256}
-                  loading="lazy"
-                  className="h-5 w-auto"
-                />
-                <p className="mt-2 text-sm">Professional Certification</p>
-              </li>
-            </ul>
           </FadeUp>
         </div>
       </section>

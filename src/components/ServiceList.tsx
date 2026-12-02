@@ -2,13 +2,14 @@ import { useState } from "react";
 import { FadeUp } from "@/components/FadeUp";
 import type { Service } from "@/content/projects";
 
-/** Solid saffron on the card front. Outlined on the back, which is saffron already. */
-function FlipIcon({ solid = false, className = "" }: { solid?: boolean; className?: string }) {
-  const tone = solid ? "bg-saffron text-foreground" : "border border-foreground/40 text-foreground";
-
+/**
+ * White on both faces, blue on hover (hers, 2026-12-01). It was solid saffron
+ * on the front, which stacked a third warm tone on the cream and saffron cards.
+ */
+function FlipIcon({ className = "" }: { className?: string }) {
   return (
     <span
-      className={`inline-flex h-9 w-9 items-center justify-center rounded-full transition-all duration-300 group-hover:bg-accent group-hover:text-white ${tone} ${className}`}
+      className={`inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-foreground transition-all duration-300 group-hover:bg-accent group-hover:text-white ${className}`}
     >
       <svg
         viewBox="0 0 24 24"
@@ -63,7 +64,7 @@ function ServiceCard({ service }: { service: Service }) {
           aria-hidden={flipped}
         >
           <p className="font-serif text-xl leading-snug text-foreground">{service.symptom}</p>
-          <FlipIcon solid className="shrink-0" />
+          <FlipIcon className="shrink-0" />
         </div>
 
         {/* Back — the service and the diagnosis */}
