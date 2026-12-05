@@ -222,7 +222,9 @@ function Home() {
           card, which still lives on Resources and Services, and the Sprint
           demo link, which she dropped from the homepage. Luma's iframe has a
           fixed height and won't fit its content; she's fine with the empty
-          space when only one event is listed. */}
+          space when only one event is listed. No border (hers, 2026-12-05).
+          The height fits two events; a third event scrolls. If she lists
+          three regularly, make the frame taller. */}
       {/* Zigzag (hers, 2026-12-01): the band above puts its heading left and
           button right, so this one puts the calendar left and the heading
           right. On a phone the heading comes first, then the calendar. */}
@@ -240,12 +242,18 @@ function Home() {
             </p>
           </FadeUp>
           <FadeUp delay={100} className="lg:order-1 lg:col-span-7">
-            <iframe
-              src={LUMA_EVENTS_EMBED_URL}
-              title="Upcoming Founder Solutions sessions"
-              loading="lazy"
-              className="h-[20rem] w-full rounded-md border border-hairline md:h-[17rem]"
-            />
+            {/* Hidden scrollbar (hers, 2026-12-05). Luma's scrollbar can't be
+                styled from this site, so the wrapper clips the frame's right
+                20px, where the bar is drawn. The frame still scrolls by
+                wheel, trackpad, touch and keyboard. */}
+            <div className="h-[34rem] overflow-hidden md:h-[32rem]">
+              <iframe
+                src={LUMA_EVENTS_EMBED_URL}
+                title="Upcoming Founder Solutions sessions"
+                loading="lazy"
+                className="h-full w-[calc(100%+20px)]"
+              />
+            </div>
           </FadeUp>
         </div>
       </section>
